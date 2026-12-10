@@ -1,0 +1,9 @@
+const form=document.getElementById('weather-form');
+const cityInput=document.getElementById('city-input');
+const button=document.getElementById('search-button');
+const messageArea=document.getElementById('message-area');
+const card=document.getElementById('weather-card');
+document.getElementById('year').textContent=new Date().getFullYear();
+function showMessage(message,isError=false){messageArea.innerHTML='';const p=document.createElement('p');p.className=isError?'message-error':'welcome-card';p.textContent=message;messageArea.appendChild(p);card.classList.add('hidden')}
+function displayWeather(data){messageArea.innerHTML='';card.classList.remove('hidden');document.getElementById('city-name').textContent=data.country?data.city+', '+data.country:data.city;document.getElementById('weather-description').textContent=data.description;document.getElementById('temperature').textContent=data.temperature;document.getElementById('humidity').textContent=data.humidity;document.getElementById('wind-speed').textContent=data.wind_speed;document.getElementById('feels-like').textContent=data.feels_like;const icon=document.getElementById('weather-icon');icon.src=data.icon_url;icon.alt=data.description}
+form.addEventListener('submit',async event=>{event.preventDefault();const city=cityInput.value.trim();if(!city){showMessage('Please enter a city name.',true);return}button.disabled=true;button.classList.add('loading');try{const response=await fetch('/api/weather?city='+encodeURIComponent(city));const result=await response.json();if(!response.ok||!result.success)throw new Error(result.error?.message||'Unable to get weather right now.');displayWeather(result.data)}catch(error){showMessage(error.message||'A network error occurred. Please try again.',true)}finally{button.disabled=false;button.classList.remove('loading')}});

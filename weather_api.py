@@ -24,7 +24,7 @@ def get_current_weather(city):
     OpenWeatherMap's metric units provide temperature in Celsius and wind
     speed in metres per second.
     """
-    api_key = os.getenv("OPENWEATHER_API_KEY", "").strip()
+    api_key = os.getenv("OPENWEATHERMAP_API_KEY", "").strip()
     if not api_key:
         raise WeatherAPIError(
             "The weather service is not configured yet. Please add your "
