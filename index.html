@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SkyCast gives you current weather conditions for cities around the world.">
+    <title>SkyCast | Current Weather</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+<body>
+    <div class="page-shell">
+        <header class="topbar">
+            <a class="brand" href="/" aria-label="SkyCast home">
+                <span class="brand-mark" aria-hidden="true">☼</span>
+                <span>sky<span>cast</span></span>
+            </a>
+            <div class="topbar-note"><span class="live-dot"></span> CURRENT WEATHER</div>
+        </header>
+
+        <main>
+            <section class="hero">
+                <div class="hero-copy">
+                    <p class="eyebrow">WEATHER, MADE SIMPLE</p>
+                    <h1>Find your sky.<br><span>Plan your day.</span></h1>
+                    <p class="hero-description">
+                        Get the latest weather conditions for cities around the world.
+                        One search is all it takes.
+                    </p>
+                </div>
+
+                <div class="search-panel">
+                    <label for="city-input">Search by city</label>
+                    <form id="weather-form" class="search-form">
+                        <span class="search-icon" aria-hidden="true">⌕</span>
+                        <input
+                            id="city-input"
+                            name="city"
+                            type="text"
+                            placeholder="e.g. Islamabad"
+                            autocomplete="off"
+                            maxlength="80"
+                            required
+                        >
+                        <button id="search-button" type="submit">
+                            <span class="button-text">Search</span>
+                            <span class="button-spinner" aria-hidden="true"></span>
+                        </button>
+                    </form>
+                    <p class="search-hint">Try Islamabad, London, Tokyo or New York</p>
+                </div>
+            </section>
+
+            <section class="weather-section" aria-live="polite" aria-atomic="true">
+                <div id="message-area" class="message-area" role="status">
+                    <div class="welcome-card">
+                        <div class="welcome-icon" aria-hidden="true">☁</div>
+                        <div>
+                            <h2>Your weather, at a glance</h2>
+                            <p>Search for a city to see its current temperature and conditions.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <article id="weather-card" class="weather-card hidden">
+                    <div class="weather-main">
+                        <div class="location-block">
+                            <p class="card-eyebrow">CURRENT WEATHER</p>
+                            <h2 id="city-name">—</h2>
+                            <p id="weather-description" class="condition-text">—</p>
+                        </div>
+                        <div class="temperature-block">
+                            <img id="weather-icon" src="" alt="" class="weather-icon">
+                            <div class="temperature"><span id="temperature">—</span><sup>°C</sup></div>
+                        </div>
+                    </div>
+
+                    <div class="weather-divider"></div>
+
+                    <div class="details-grid">
+                        <div class="detail-item">
+                            <span class="detail-icon humidity-icon" aria-hidden="true">%</span>
+                            <div><p>Humidity</p><strong id="humidity">—</strong><small>%</small></div>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-icon wind-icon" aria-hidden="true">↗</span>
+                            <div><p>Wind speed</p><strong id="wind-speed">—</strong><small>m/s</small></div>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-icon feels-icon" aria-hidden="true">≈</span>
+                            <div><p>Feels like</p><strong id="feels-like">—</strong><small>°C</small></div>
+                        </div>
+                    </div>
+                    <p class="data-note">Weather information provided by OpenWeatherMap.</p>
+                </article>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <span>© <span id="year"></span> SkyCast</span>
+            <span>Made for curious minds <span class="footer-sun">✦</span></span>
+        </footer>
+    </div>
+</body>
+</html>
